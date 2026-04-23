@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Textile Pattern Studio</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Textile Pattern Studio</h1>
+      <p class="tagline">
+        Give us a main idea. We'll return four seamless patterns in one cohesive
+        art style, each with key elements, art style, and color scheme.
+      </p>
+    </header>
+
+    <main>
+      <form id="prompt-form">
+        <label for="idea">Main idea</label>
+        <textarea
+          id="idea"
+          name="idea"
+          rows="3"
+          required
+          placeholder="e.g. wild English meadow at dusk, with foxgloves and fireflies"
+        ></textarea>
+        <button type="submit" id="submit-btn">Generate patterns</button>
+      </form>
+
+      <div id="status" class="status" hidden></div>
+
+      <section id="results" class="grid" aria-live="polite"></section>
+    </main>
+
+    <template id="card-tpl">
+      <article class="card">
+        <div class="image-wrap">
+          <div class="image-placeholder">Rendering pattern…</div>
+        </div>
+        <div class="details">
+          <h3 class="card-title"></h3>
+          <dl>
+            <dt>Key elements</dt>
+            <dd class="key-elements"></dd>
+            <dt>Art style</dt>
+            <dd class="art-style"></dd>
+            <dt>Color scheme</dt>
+            <dd class="color-scheme"></dd>
+          </dl>
+          <details class="prompt-details">
+            <summary>Image prompt</summary>
+            <p class="image-prompt"></p>
+          </details>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
